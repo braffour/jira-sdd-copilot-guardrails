@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "jira-sdd-guardrails": {
+      "type": "stdio",
+      "command": "npm",
+      "args": ["run", "--silent", "mcp:jira"],
+      "envFile": "${workspaceFolder}/.env"
+    }
+  }
+}

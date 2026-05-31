@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality Gate Result",
+  "type": "object",
+  "required": [
+    "quality_score",
+    "status",
+    "safe_for_sdd_context",
+    "blocking_issues",
+    "warnings"
+  ],
+  "properties": {
+    "quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "status": {
+      "enum": [
+        "NOT_READY",
+        "READY_WITH_GAPS",
+        "READY",
+        "READY_FOR_SDD",
+        "REJECTED_UNSAFE_CONTEXT"
+      ]
+    },
+    "safe_for_sdd_context": {
+      "type": "boolean"
+    },
+    "blocking_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_fixes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

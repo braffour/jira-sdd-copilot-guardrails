@@ -1,0 +1,37 @@
+{
+  "issue_key": "PROJ-123",
+  "summary": "Billing admins can export monthly invoice data as CSV",
+  "business_objective": "Reduce manual billing reconciliation work by letting billing admins export invoice data for a selected month.",
+  "actor": "Billing Admin",
+  "business_context": "Billing teams currently reconcile invoice data manually outside the product.",
+  "functional_requirements": [
+    "FR-001: Billing admins can export invoice data for a selected month as CSV.",
+    "FR-002: The export includes invoice ID, customer ID, invoice date, amount, currency, and status."
+  ],
+  "non_functional_requirements": [
+    "NFR-001: Export should complete within 30 seconds for a normal billing month."
+  ],
+  "acceptance_criteria": [
+    "Given I am a billing admin, when I select a month and click Export, then a CSV file is downloaded.",
+    "Given there is no invoice data for the selected month, when I export, then an empty CSV with headers is downloaded."
+  ],
+  "dependencies": [
+    "Billing invoice data source"
+  ],
+  "out_of_scope": [
+    "Changing invoice calculation logic",
+    "Payment processing changes"
+  ],
+  "open_questions": [
+    "Confirm whether cancelled invoices should be included."
+  ],
+  "risks": [
+    "Large exports may need pagination or asynchronous generation."
+  ],
+  "trusted_facts": [
+    "Billing admins need monthly invoice export as CSV.",
+    "Export must include common invoice fields."
+  ],
+  "sanitization_status": "Sanitized",
+  "sdd_safe_context": "Yes"
+}

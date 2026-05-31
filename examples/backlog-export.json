@@ -1,0 +1,42 @@
+[
+  {
+    "issue_key": "PROJ-123",
+    "summary": "Billing admins can export monthly invoice data as CSV",
+    "business_objective": "Reduce manual billing reconciliation work.",
+    "actor": "Billing Admin",
+    "functional_requirements": [
+      "Export invoices for selected month as CSV."
+    ],
+    "acceptance_criteria": [
+      "Given I am a billing admin, when I export a selected month, then a CSV is downloaded."
+    ],
+    "out_of_scope": [
+      "Payment processing changes."
+    ],
+    "open_questions": [
+      "Confirm cancelled invoice inclusion."
+    ],
+    "non_functional_requirements": [],
+    "dependencies": [],
+    "risks": []
+  },
+  {
+    "issue_key": "PROJ-124",
+    "summary": "Monthly invoice CSV export",
+    "business_objective": "Reduce manual billing reconciliation work.",
+    "actor": "Billing Admin",
+    "functional_requirements": [
+      "Export invoice data for a selected month as CSV."
+    ],
+    "acceptance_criteria": [
+      "Given a selected month, when exporting, then a CSV is downloaded."
+    ],
+    "out_of_scope": [
+      "Payment processing changes."
+    ],
+    "open_questions": [],
+    "non_functional_requirements": [],
+    "dependencies": [],
+    "risks": []
+  }
+]

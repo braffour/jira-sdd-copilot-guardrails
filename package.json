@@ -1,0 +1,27 @@
+{
+  "name": "jira-sdd-copilot-guardrails",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub Copilot + VS Code guardrails for Jira-to-SDD agentic workflows",
+  "scripts": {
+    "mcp:jira": "tsx src/mcp/jira-mcp-server.ts",
+    "guardrails:sanitize": "python3 scripts/sanitize_text.py",
+    "guardrails:validate": "python3 scripts/validate_jira_issue.py examples/normalized-ticket.json",
+    "guardrails:pack": "python3 scripts/build_sdd_context_pack.py examples/normalized-ticket.json --out sdd-context/PROJ-123.md",
+    "test": "python3 -m unittest discover tests -v",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

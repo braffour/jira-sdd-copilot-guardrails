@@ -1,0 +1,20 @@
+{
+  "servers": {
+    "jira-sdd-guardrails": {
+      "type": "stdio",
+      "command": "npm",
+      "args": ["run", "--silent", "mcp:jira"],
+      "envFile": "${workspaceFolder}/.env",
+      "sandboxEnabled": true,
+      "sandbox": {
+        "filesystem": {
+          "allowWrite": ["${workspaceFolder}/sdd-context"],
+          "denyRead": ["${userHome}/.ssh", "${userHome}/.aws", "${userHome}/.config"]
+        },
+        "network": {
+          "allowedDomains": ["*.atlassian.net"]
+        }
+      }
+    }
+  }
+}
